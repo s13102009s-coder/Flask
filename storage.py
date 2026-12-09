@@ -26,7 +26,6 @@ class StorageManager:
         with open(self.file_name, "w", encoding="utf-8") as file:
             json.dump([task.to_dict() for task in task_list], file, ensure_ascii=False, indent=4)
 
-    # --- методы из задания (add / update / delete) ---
     def add(self, task):
         tasks = self.load()
         tasks.append(task)
