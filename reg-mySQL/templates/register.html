@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <style>
+        body { background-color: #1e1e24; color: #fff; font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .container { background-color: #2b2b36; padding: 20px; border-radius: 8px; width: 400px; border: 1px solid #444; }
+        .alert { background-color: #3a1c1c; color: #ff6b6b; padding: 10px; border-radius: 4px; margin-bottom: 15px; border: 1px solid #ff6b6b; }
+        input { width: 100%; padding: 10px; margin-bottom: 15px; background-color: #1e1e24; border: 1px solid #555; color: #fff; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #4b6cb7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #3b5ca7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if error_message %}
+        <div class="alert">{{ error_message }}</div>
+        {% endif %}
+        
+        <h2>Регистрация</h2>
+        <form method="POST" action="{{ url_for('register') }}">
+            <input type="text" name="username" placeholder="Имя пользователя" required>
+            <input type="password" name="password" placeholder="Пароль" required>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+    </div>
+</body>
+</html>
