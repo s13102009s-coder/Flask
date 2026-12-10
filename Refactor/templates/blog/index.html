@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Posts</h1>
+
+  <p>Всего записей: {{ posts | length }}</p>
+
+  {% for post in posts %}
+    <article class="post">
+
+    </article>
+  {% endfor %}
+{% endblock %}
