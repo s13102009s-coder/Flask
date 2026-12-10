@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация MySQL</title>
+    <style>
+        body { background-color: #1e1e24; color: #fff; font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .container { background-color: #2b2b36; padding: 20px; border-radius: 8px; width: 400px; border: 1px solid #444; }
+        .alert-error { background-color: #3a1c1c; color: #ff6b6b; padding: 10px; border-radius: 4px; margin-bottom: 15px; border: 1px solid #ff6b6b; }
+        .alert-success { background-color: #1c3a22; color: #6bff8b; padding: 10px; border-radius: 4px; margin-bottom: 15px; border: 1px solid #6bff8b; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px; background-color: #1e1e24; border: 1px solid #555; color: #fff; border-radius: 4px; box-sizing: border-box; }
+        input:focus { border-color: #6b8cff; outline: none; }
+        button { width: 100%; padding: 10px; background-color: #4b6cb7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #3b5ca7; }
+        label { font-size: 14px; color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if error_message %}
+        <div class="alert-error"> {{ error_message }}</div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert-success"> Успешный вход! (Редирект сработал)</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <label>ИМЯ ПОЛЬЗОВАТЕЛЯ</label>
+            <input type="text" name="username" required placeholder="Vladimir Putin">
+            
+            <label>ПАРОЛЬ</label>
+            <input type="password" name="password" required>
+            
+            <button type="submit">Войти</button>
+        </form>
+    </div>
+</body>
+</html>
