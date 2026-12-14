@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Профиль: {{ user.username }}</h1>
+
+  {% if posts %}
+    {% for post in posts %}
+      <article class="post">
+        <header>
+          <h2>{{ post.title }}</h2>
+          <div class="about">{{ post.created }} · лайков: {{ post.like_count }}</div>
+        </header>
+        <p class="body">{{ post.body }}</p>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>У пользователя пока нет постов.</p>
+  {% endif %}
+{% endblock %}
